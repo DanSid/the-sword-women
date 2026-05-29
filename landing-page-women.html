@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sword of Entrepreneurship — She Was Built to Build</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #E8EDE4;
+    --plum: #A8BFA0;
+    --burgundy: #C2456E;
+    --rose-gold: #B8862E;
+    --rose-light: #D4A848;
+    --rose-dim: #8B6E28;
+    --cream: #FFF8F0;
+    --cream-dim: #B8862E;
+    --text: #2A3D28;
+    --text-dim: #5A7A50;
+    --blush: #D44E78;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--deep); color: var(--text); font-family: 'Nunito Sans', sans-serif; overflow-x: hidden; line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+
+  /* ── UTILITIES ── */
+  .section-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--rose-dim); margin-bottom: 1rem;
+  }
+  .divider {
+    width: 50px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    margin: 1.5rem auto;
+  }
+  .divider-left { margin: 1.5rem 0; }
+
+  /* ── IMAGE PLACEHOLDER SYSTEM ── */
+  .img-slot {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #A8BFA0, #E8EDE4);
+    border: 1px dashed rgba(184,134,46,0.35);
+  }
+  .img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-slot .img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(130,160,125,0.85);
+    padding: 0.5rem 0.75rem; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose-gold);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .img-slot .img-label::before { content: '◇'; font-size: 0.65rem; color: var(--rose-dim); }
+  .img-slot .img-id { font-size: 0.6rem; color: var(--rose-dim); margin-left: auto; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--deep);
+    background: linear-gradient(135deg, var(--rose-light), var(--rose-gold), var(--rose-dim));
+    padding: 1rem 2.8rem; text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 20px rgba(184,134,46,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(184,134,46,0.38); }
+
+  .btn-secondary {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rose-gold);
+    background: transparent;
+    padding: 1rem 2.8rem; text-decoration: none;
+    border: 1px solid rgba(184,134,46,0.45);
+    border-radius: 2px;
+    transition: all 0.35s ease;
+  }
+  .btn-secondary:hover { background: rgba(184,134,46,0.08); border-color: var(--rose-gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg,
+      rgba(168,191,160,0.35) 0%, rgba(232,237,228,0.2) 40%, rgba(168,191,160,0.5) 100%);
+  }
+  .hero-particles {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      radial-gradient(circle 1px at 20% 30%, rgba(184,134,46,0.4) 0%, transparent 1px),
+      radial-gradient(circle 1px at 75% 20%, rgba(184,134,46,0.3) 0%, transparent 1px),
+      radial-gradient(circle 1px at 55% 70%, rgba(184,134,46,0.25) 0%, transparent 1px),
+      radial-gradient(circle 1px at 88% 55%, rgba(184,134,46,0.35) 0%, transparent 1px),
+      radial-gradient(circle 1px at 35% 80%, rgba(184,134,46,0.2) 0%, transparent 1px);
+  }
+  .hero-inner { position: relative; z-index: 2; width: min(100%, 820px); padding: 6rem 2rem 5rem; text-align: center; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--rose-gold);
+    margin-bottom: 2.5rem;
+    animation: fadeDown 1s ease both;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 30px; height: 1px; background: var(--rose-gold); opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8.5vw, 7rem); font-weight: 900; line-height: 0.92;
+    color: var(--rose-gold);
+    text-shadow: 0 0 60px rgba(184,134,46,0.3), 0 4px 40px rgba(42,61,40,0.5);
+    animation: fadeUp 1s ease 0.2s both; margin-bottom: 0.25rem;
+  }
+  .hero-title-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.8vw, 2.2rem); font-weight: 400; font-style: italic;
+    color: var(--cream); letter-spacing: 0.06em;
+    animation: fadeUp 1s ease 0.35s both; margin-bottom: 2rem;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-style: italic;
+    color: var(--cream-dim); margin-bottom: 3rem;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+  .hero-cta-row {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.65s both;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 3; animation: fadeUp 1s ease 1s both;
+  }
+  .hero-scroll span { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose-dim); }
+  .scroll-line { width: 1px; height: 36px; background: linear-gradient(180deg, var(--rose-gold), transparent); animation: scrollPulse 2.2s ease infinite; }
+
+  /* ── HOOK ── */
+  #hook { background: linear-gradient(180deg, var(--deep) 0%, #A8BFA0 100%); padding: 7rem 2rem; position: relative; border-top: 3px solid #B8862E; }
+  #hook::before { content: none; }
+  .hook-layout { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 360px 1fr; gap: 4rem; align-items: center; }
+  /* IMG-W02 sits left */
+  .hook-img { width: 100%; aspect-ratio: 4/5; border: 1px solid rgba(184,134,46,0.25); box-shadow: 0 20px 60px rgba(42,61,40,0.25); }
+  .hook-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3.8vw, 2.4rem); font-weight: 600; font-style: italic;
+    color: var(--cream); line-height: 1.45; margin-bottom: 2rem;
+  }
+  .hook-quote .hl { color: var(--rose-gold); font-style: normal; font-weight: 700; }
+  .hook-body { font-size: 1rem; line-height: 1.85; color: var(--text); margin-bottom: 1.5rem; }
+
+  /* ── PROBLEM ── */
+  #problem { background: #A8BFA0; padding: 7rem 2rem; border-top: 3px solid #B8862E; }
+  .problem-inner { max-width: 960px; margin: 0 auto; }
+  .problem-header { text-align: center; margin-bottom: 4rem; }
+  .problem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--cream); margin-bottom: 1rem;
+  }
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
+  .problem-card {
+    background: rgba(255,248,240,0.85);
+    border: 2px solid #B8862E;
+    border-top: 3px solid var(--burgundy);
+    transition: all 0.3s; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(42,61,40,0.15);
+  }
+  .problem-card:hover { border-color: var(--burgundy); transform: translateY(-4px); }
+  .problem-card-img { width: 100%; aspect-ratio: 4/3; }
+  .problem-card-body { padding: 1.5rem; }
+  .problem-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .problem-card-title {
+    font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--rose-gold); margin-bottom: 0.75rem;
+  }
+  .problem-card-text { font-size: 0.9rem; line-height: 1.72; color: var(--text-dim); }
+
+  /* ── TRANSFORMATION ── */
+  #transformation { background: linear-gradient(180deg, #E8EDE4 0%, #A8BFA0 100%); padding: 0 2rem 7rem; border-top: 3px solid #B8862E; }
+  .transformation-banner { width: 100%; aspect-ratio: 3/1; position: relative; }
+  .transformation-banner-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(168,191,160,0) 0%, rgba(168,191,160,0.45) 100%);
+  }
+  .transformation-inner { max-width: 960px; margin: 0 auto; padding-top: 5rem; }
+  .transformation-header { text-align: center; margin-bottom: 4rem; }
+  .transformation-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--cream);
+  }
+  .transformation-intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 2rem;
+    align-items: center; max-width: 860px; margin: 0 auto;
+  }
+  .transformation-intro-copy p {
+    font-size: 0.98rem; line-height: 1.78; color: var(--text-dim);
+  }
+  .transformation-side-img {
+    width: 100%; aspect-ratio: 4 / 5; border: 1px solid rgba(184,134,46,0.25);
+    box-shadow: 0 20px 50px rgba(42,61,40,0.2);
+  }
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .pillar {
+    display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.75rem;
+    border: 2px solid #B8862E;
+    background: rgba(255,248,240,0.85); border-radius: 1px; transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(42,61,40,0.15);
+  }
+  .pillar:hover { border-color: var(--burgundy); background: rgba(255,248,240,0.95); }
+  .pillar-num {
+    font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900;
+    color: #B8862E; line-height: 1; min-width: 2rem;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--rose-gold); margin-bottom: 0.5rem;
+  }
+  .pillar-text { font-size: 0.9rem; line-height: 1.72; color: var(--text-dim); }
+
+  /* ── REVIEWS ── */
+  #reviews { padding: 7rem 2rem; position: relative; overflow: hidden; border-top: 3px solid #B8862E; }
+  .reviews-bg { position: absolute; inset: 0; border: none; }
+  .reviews-bg img { object-position: center 40%; }
+  .reviews-overlay { position: absolute; inset: 0; background: rgba(168,191,160,0.35); }
+  .reviews-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 2; }
+  .reviews-header { text-align: center; margin-bottom: 4rem; margin-top: -2rem; }
+  .reviews-header .section-label {
+    color: #000000; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.25em;
+    background: rgba(255,248,240,0.88); display: inline-block; padding: 0.5rem 1.5rem; border-radius: 4px;
+  }
+  .reviews-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; color: #000000;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.6);
+  }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .review-card {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(184,134,46,0.35); padding: 2rem; position: relative; backdrop-filter: blur(3px);
+  }
+  .review-card::before {
+    content: '\201C'; font-family: 'Cormorant Garamond', serif; font-size: 5rem;
+    color: rgba(0,0,0,0.15); position: absolute; top: -0.5rem; left: 1rem; line-height: 1;
+  }
+  .review-stars { color: #000000; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic;
+    line-height: 1.72; color: #000000; margin-bottom: 1.5rem;
+  }
+  .review-name {
+    font-family: 'Playfair Display', serif; font-size: 0.8rem; font-weight: 700;
+    color: #000000; letter-spacing: 0.06em;
+  }
+  .review-role { font-size: 0.8rem; color: #000000; margin-top: 0.15rem; }
+
+  /* ── VIDEO ── */
+  #video { background: linear-gradient(180deg, var(--deep), #A8BFA0); padding: 7rem 2rem; text-align: center; border-top: 3px solid #B8862E; }
+  .video-inner { max-width: 780px; margin: 0 auto; }
+  .video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; color: var(--cream); margin-bottom: 1rem;
+  }
+  .video-subtitle { font-size: 1rem; color: var(--text-dim); margin-bottom: 3rem; line-height: 1.75; }
+  .video-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #A8BFA0, #E8EDE4);
+    border: 1px solid rgba(184,134,46,0.2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative; transition: border-color 0.3s;
+    overflow: hidden;
+  }
+  .video-placeholder:hover { border-color: rgba(184,134,46,0.4); }
+  .video-placeholder img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .video-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(42,61,40,0.15), rgba(42,61,40,0.45));
+    z-index: 1;
+  }
+  .play-btn {
+    width: 72px; height: 72px; border: 1px solid var(--rose-gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+    position: relative; z-index: 2; backdrop-filter: blur(2px);
+  }
+  .video-placeholder:hover .play-btn { background: rgba(184,134,46,0.12); transform: scale(1.1); }
+  .play-btn::after {
+    content: ''; width: 0; height: 0;
+    border-top: 13px solid transparent; border-bottom: 13px solid transparent;
+    border-left: 20px solid var(--rose-gold); margin-left: 5px;
+  }
+
+  /* ── OFFER ── */
+  #offer { background: #A8BFA0; padding: 7rem 2rem; position: relative; border-top: 3px solid #B8862E; }
+  #offer::before { content: none; }
+  .offer-layout { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .offer-book-img { width: 100%; aspect-ratio: 1/1; border: 1px solid rgba(184,134,46,0.2); box-shadow: 0 30px 80px rgba(42,61,40,0.3); }
+  .offer-box {
+    border: 1px solid rgba(184,134,46,0.22); padding: 3rem 2.5rem; position: relative;
+    background: linear-gradient(160deg, rgba(184,134,46,0.04), transparent);
+  }
+  /* Soft corner accents instead of hard angles */
+  .offer-box::before, .offer-box::after {
+    content: ''; position: absolute; width: 18px; height: 18px;
+    border-color: var(--rose-gold); border-style: solid;
+  }
+  .offer-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .offer-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: var(--cream); margin-bottom: 1rem;
+  }
+  .offer-desc { font-size: 0.95rem; line-height: 1.78; color: var(--text-dim); margin-bottom: 1.5rem; }
+  .offer-price-main {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900;
+    color: var(--rose-gold); line-height: 1;
+  }
+  .offer-price-note { font-size: 0.8rem; color: var(--text-dim); margin: 0.25rem 0 1.5rem; }
+  .offer-items { margin-bottom: 2rem; }
+  .offer-item { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.65rem; font-size: 0.9rem; color: var(--text); }
+  .offer-item::before { content: '✦'; color: var(--rose-gold); font-size: 0.65rem; margin-top: 0.25rem; flex-shrink: 0; }
+
+  /* ── WHATSAPP ── */
+  #whatsapp { background: linear-gradient(135deg, #A8BFA0, #E8EDE4); padding: 5rem 2rem; text-align: center; border-top: 3px solid #B8862E; }
+  .whatsapp-inner { max-width: 640px; margin: 0 auto; }
+  .whatsapp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: var(--cream); margin-bottom: 1rem;
+  }
+  .whatsapp-text { font-size: 0.98rem; line-height: 1.75; color: var(--text-dim); margin-bottom: 2rem; }
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-family: 'Playfair Display', serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+    background: #25D366; padding: 1.1rem 2.5rem; text-decoration: none;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-whatsapp:hover { background: #20B858; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.3); }
+
+  /* ── FINAL ── */
+  #final { background: linear-gradient(180deg, #A8BFA0, var(--deep)); padding: 7rem 2rem; position: relative; border-top: 3px solid #B8862E; }
+  #final::before { content: none; }
+  .final-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center; }
+  .author-visual { text-align: center; }
+  .author-photo-frame {
+    width: 240px; height: 300px; border: 1px solid rgba(184,134,46,0.3);
+    margin: 0 auto 1.5rem; position: relative; overflow: hidden; border-radius: 2px;
+  }
+  .author-photo-frame::before, .author-photo-frame::after {
+    content: ''; position: absolute; width: 20px; height: 20px;
+    border-color: var(--rose-gold); border-style: solid; z-index: 2;
+  }
+  .author-photo-frame::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .author-photo-frame::after { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+  .author-photo-frame .img-slot { width: 100%; height: 100%; border: none; }
+  .author-name {
+    font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--rose-gold); letter-spacing: 0.06em;
+  }
+  .author-role { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem; font-style: italic; }
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; color: var(--cream);
+    margin-bottom: 1rem; line-height: 1.25;
+  }
+  .final-body { font-size: 0.97rem; line-height: 1.85; color: var(--text-dim); margin-bottom: 1.25rem; }
+  .final-mission {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+    color: var(--rose-gold); line-height: 1.65;
+    border-left: 1px solid var(--rose-dim); padding-left: 1.25rem; margin-bottom: 2rem;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .tag {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rose-gold); border: 1px solid rgba(184,134,46,0.28);
+    padding: 0.35rem 0.9rem; border-radius: 20px;
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--deep); padding: 2.5rem 2rem; text-align: center; border-top: 1px solid rgba(184,134,46,0.1); }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 0.82rem; font-weight: 700;
+    color: var(--rose-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .footer-text { font-size: 0.78rem; color: var(--text-dim); line-height: 1.75; }
+
+  /* ── STICKY ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(148,175,140,0.96); border-top: 1px solid rgba(184,134,46,0.3);
+    padding: 0.9rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
+    z-index: 100; backdrop-filter: blur(12px);
+    transform: translateY(100%); transition: transform 0.4s;
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-text { font-family: 'Playfair Display', serif; font-size: 0.82rem; color: var(--cream); font-weight: 700; }
+  .sticky-text span { color: var(--rose-gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 980px) {
+    #hero,
+    #hook,
+    #problem,
+    #transformation,
+    #reviews,
+    #video,
+    #offer,
+    #whatsapp,
+    #final { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .transformation-intro { grid-template-columns: 1fr; text-align: center; }
+    .transformation-side-img { max-width: 320px; margin: 0 auto; }
+  }
+
+  @media (max-width: 800px) {
+    .hook-layout { grid-template-columns: 1fr; }
+    .hook-img { max-width: 320px; margin: 0 auto; }
+    .offer-layout { grid-template-columns: 1fr; }
+    .offer-book-img { max-width: 320px; margin: 0 auto; }
+    .final-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .transformation-banner { aspect-ratio: 2/1; }
+    .hero-cta-row { flex-direction: column; align-items: center; }
+    .hero-cta-row a,
+    .btn-primary,
+    .btn-secondary,
+    .btn-whatsapp { width: min(100%, 360px); text-align: center; justify-content: center; }
+    .problem-grid,
+    .reviews-grid,
+    .pillars-grid { grid-template-columns: 1fr; }
+    .sticky-bar { gap: 0.75rem; padding: 0.85rem 1rem; }
+    .sticky-text { font-size: 0.7rem; }
+  }
+
+  @media (max-width: 560px) {
+    #hero { min-height: auto; padding: 5rem 0 6rem; }
+    .hero-inner { padding: 4.5rem 1.25rem 3rem; }
+    .hero-eyebrow { letter-spacing: 0.25em; margin-bottom: 1.75rem; }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after { width: 18px; }
+    .hero-title { font-size: clamp(2.5rem, 15vw, 4rem); }
+    .hero-title-sub { margin-bottom: 1.25rem; }
+    .hero-tagline { margin-bottom: 2rem; }
+    .hero-scroll { display: none; }
+    #hook,
+    #problem,
+    #transformation,
+    #reviews,
+    #video,
+    #offer,
+    #whatsapp,
+    #final,
+    footer { padding-left: 1rem; padding-right: 1rem; }
+    #hook,
+    #problem,
+    #reviews,
+    #video,
+    #offer,
+    #final { padding-top: 5rem; padding-bottom: 5rem; }
+    #whatsapp { padding-top: 4rem; padding-bottom: 4rem; }
+    .problem-card-body,
+    .pillar,
+    .review-card,
+    .offer-box { padding: 1.35rem; }
+    .offer-box { padding-top: 2rem; }
+    .author-photo-frame { width: min(100%, 240px); height: auto; aspect-ratio: 4 / 5; }
+    .sticky-bar { flex-direction: column; align-items: stretch; text-align: center; }
+    .sticky-bar .btn-primary { width: 100%; padding: 0.85rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+     IMG-W01: Full-page background — Kenyan woman at sunrise
+     1920×1080px — see Higgsfield_Image_Prompts_WomenPage.docx
+════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="img-slot" style="position:absolute;inset:0;border:none;">
+    <img src="IMG-W01.png" alt="Kenyan woman entrepreneur at sunrise threshold">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles"></div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">God Has Given You A Sword</div>
+    <h1 class="hero-title">THE SWORD</h1>
+    <div class="hero-title-sub">of Entrepreneurship</div>
+    <p class="hero-tagline">She was not built to shrink. She was built to build.</p>
+    <div class="hero-cta-row">
+      <a href="#offer" class="btn-primary">Get Your Copy — KSh 2,500</a>
+      <a href="#whatsapp" class="btn-secondary">Order via WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     EMOTIONAL HOOK SECTION
+     IMG-W02: Kenyan businesswoman in quiet reflection
+     Floated LEFT in two-column layout, 800×1000px
+════════════════════════════════════════════════ -->
+<section id="hook">
+  <div class="hook-layout">
+
+    <div class="img-slot hook-img reveal" style="aspect-ratio:4/5;">
+      <img src="IMG-W02.png" alt="Kenyan businesswoman in quiet reflection by window">
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">The Truth No One Says Out Loud</div>
+      <blockquote class="hook-quote">
+        You have carried visions too heavy<br>
+        for anyone else to <span class="hl">fully see.</span>
+      </blockquote>
+      <div class="divider" style="margin:1.5rem 0;"></div>
+      <p class="hook-body">You've prayed over the business. You've poured into the team. You've shown up — even on the days when no one saw the cost of that. And still, something feels incomplete. Not because you've failed. But because you haven't yet built with the One who gave you the vision in the first place.</p>
+      <p class="hook-body">This devotional is for the woman who is done building alone — and ready to build with God.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROBLEM SECTION
+     IMG-W03: "Invisible" card header image
+     Kenyan woman in a crowded meeting, overlooked
+     800×600px (4:3)
+════════════════════════════════════════════════ -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-header reveal">
+      <div class="section-label">What You're Carrying</div>
+      <h2 class="problem-title">Every Woman Builder Knows These Battles</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="problem-grid">
+
+      <!-- INVISIBLE CARD — has header image IMG-W03 -->
+      <div class="problem-card reveal">
+        <div class="img-slot problem-card-img" style="aspect-ratio:4/3;">
+          <img src="IMG-W03.png" alt="Professional Kenyan woman at boardroom table">
+        </div>
+        <div class="problem-card-body">
+          <div class="problem-card-title">Invisibility</div>
+          <p class="problem-card-text">You lead, you contribute, you build — but the credit goes elsewhere. You are doing the work of a leader and wearing the label of a helper.</p>
+        </div>
+      </div>
+
+      <!-- OVERWHELM CARD — emoji icon -->
+      <div class="problem-card reveal">
+        <div class="problem-card-body" style="padding-top:2rem;">
+          <div class="problem-card-icon">🌊</div>
+          <div class="problem-card-title">Overwhelm</div>
+          <p class="problem-card-text">The business. The family. The community. The calling. You're holding it all — and wondering why there's never enough of you to go around.</p>
+        </div>
+      </div>
+
+      <!-- IMPOSTER CARD — emoji icon -->
+      <div class="problem-card reveal">
+        <div class="problem-card-body" style="padding-top:2rem;">
+          <div class="problem-card-icon">🪞</div>
+          <div class="problem-card-title">Imposter Syndrome</div>
+          <p class="problem-card-text">The voice that says you're not qualified enough, experienced enough, connected enough. It speaks loudest right before your breakthrough.</p>
+        </div>
+      </div>
+
+      <!-- SCARCITY CARD — emoji icon -->
+      <div class="problem-card reveal">
+        <div class="problem-card-body" style="padding-top:2rem;">
+          <div class="problem-card-icon">🌿</div>
+          <div class="problem-card-title">Scarcity</div>
+          <p class="problem-card-text">Not just of money — but of time, support, access, and belief. The lie that there isn't enough room for your vision at the table.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRANSFORMATION SECTION
+     IMG-W04: Wide banner — woman walking into an open horizon
+     Sunrise / open landscape / stride of purpose
+     1440×500px panoramic (3:1)
+════════════════════════════════════════════════ -->
+<section id="transformation">
+  <div class="img-slot transformation-banner" style="aspect-ratio:3/1; position:relative;">
+    <img src="IMG-W04.png" alt="Woman walking into open horizon at sunrise">
+    <div class="transformation-banner-overlay"></div>
+  </div>
+
+  <div class="transformation-inner">
+    <div class="transformation-header reveal">
+      <div class="section-label">What 40 Days Will Do</div>
+      <h2 class="transformation-title">The Transformation You'll Walk Through</h2>
+      <div class="divider"></div>
+      <div class="transformation-intro">
+        <div class="transformation-intro-copy">
+          <p>Each day sharpens something: your identity, your strategy, your courage, your voice. Forty days of Scripture, reflection, and prayer — built for the woman who builds.</p>
+        </div>
+        <div class="img-slot transformation-side-img">
+          <img src="IMG-W05.png" alt="Focused woman writing with purpose in a notebook">
+        </div>
+      </div>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <div><div class="pillar-title">Identity & Calling</div><p class="pillar-text">Know who you are before you decide what to build. Your business flows from your identity — and God has already spoken over it.</p></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">02</div>
+        <div><div class="pillar-title">Kingdom Strategy</div><p class="pillar-text">Decisions guided by wisdom that goes beyond market trends. Strategy built on partnership with God, not just planning on your own.</p></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">03</div>
+        <div><div class="pillar-title">Courageous Leadership</div><p class="pillar-text">Lead boldly from who you are, not from fear of how you'll be perceived. Your voice is not a liability — it is an asset.</p></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">04</div>
+        <div><div class="pillar-title">Creative Innovation</div><p class="pillar-text">The Creator lives in you. The solutions you carry are needed. This devotional unlocks the creativity that fear has been sitting on.</p></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">05</div>
+        <div><div class="pillar-title">Generational Vision</div><p class="pillar-text">You are not building for yourself. You are building for every woman who comes after you. See the full scope of the assignment.</p></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">06</div>
+        <div><div class="pillar-title">Kingdom Impact</div><p class="pillar-text">Your marketplace presence is a ministry. Your business is a vehicle for transformation — of families, communities, and nations.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     REVIEWS SECTION
+     IMG-W06: Background — group of Kenyan women entrepreneurs
+     1440×700px (2:1 landscape)
+════════════════════════════════════════════════ -->
+<section id="reviews">
+  <div class="img-slot reviews-bg">
+    <img src="IMG-W06.png" alt="Kenyan women entrepreneurs gathered at golden hour">
+  </div>
+  <div class="reviews-overlay"></div>
+
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <div class="section-label">What She-Builders Are Saying</div>
+      <h2 class="reviews-title">Women Who've Picked Up The Sword</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I had been praying for clarity for two years. This book gave me the framework I had been missing — it connected my faith to my daily decisions in a way nothing else had. My business is finally moving."</p>
+        <div class="review-name">Grace W.</div>
+        <div class="review-role">Founder, Nairobi Events & Brand Studio</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I read it twice. The first time for comfort — the second time with a notebook. It is a strategy document and a prayer guide in one. Damaris writes like she knows exactly what you've been carrying."</p>
+        <div class="review-name">Mercy A.</div>
+        <div class="review-role">Director, Mombasa Agribusiness Cooperative</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"On Day 18 I made a decision I had been avoiding for eight months. By Day 40 the results were already visible. This book doesn't just inspire you — it moves you to act."</p>
+        <div class="review-name">Faith N.</div>
+        <div class="review-role">CEO, Karen Wellness Group</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="video-inner reveal">
+    <div class="section-label">From Damaris</div>
+    <h2 class="video-title">She Wrote This For You</h2>
+    <p class="video-subtitle">A personal message from Damaris Ngina Wainaina — Entrepreneur, Kingdom Builder, Legacy Leader — on why the women of Africa need this sword in their hands.</p>
+    <div class="video-placeholder">
+      <img src="IMG-W05.png" alt="Preview still for Damaris's personal message">
+      <div class="play-btn"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     OFFER SECTION
+     IMG-W07: Book product shot — warm, feminine still life
+     Soft-toned dark surface, rose gold and cream props
+     800×800px square (1:1)
+════════════════════════════════════════════════ -->
+<section id="offer">
+  <div class="offer-layout">
+    <div class="img-slot offer-book-img reveal" style="aspect-ratio:1/1;">
+      <img src="IMG-W07.png" alt="The Sword of Entrepreneurship book with feminine still life">
+    </div>
+
+    <div class="offer-box reveal">
+      <div class="section-label">Step Into Your Calling</div>
+      <h2 class="offer-title">The Sword of Entrepreneurship</h2>
+      <p class="offer-desc">A 40-day devotional journey that equips business women to lead with purpose, build with wisdom, and make Kingdom impact in the marketplace.</p>
+      <div class="offer-price-main">KSh 2,500</div>
+      <p class="offer-price-note">Physical copy · Delivery available across Kenya</p>
+      <div class="offer-items">
+        <div class="offer-item">40 days of Scriptures, practical insights, and strategic prayers</div>
+        <div class="offer-item">Reflections written for the woman building in the marketplace</div>
+        <div class="offer-item">Framework for leading your business with God at the center</div>
+        <div class="offer-item">Tools for identity, strategy, leadership, and Kingdom impact</div>
+        <div class="offer-item">Community of women builders, leaders, and kingdom entrepreneurs</div>
+      </div>
+      <a href="#whatsapp" class="btn-primary">Order Your Copy Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section id="whatsapp">
+  <div class="whatsapp-inner reveal">
+    <div class="section-label">Fastest Way to Order</div>
+    <h2 class="whatsapp-title">Your Sword is Waiting.</h2>
+    <p class="whatsapp-text">Click below to connect on WhatsApp. We'll confirm your order, arrange delivery, and get this book into your hands.</p>
+    <a href="https://wa.me/254700000000?text=I'd%20like%20to%20order%20The%20Sword%20of%20Entrepreneurship" class="btn-whatsapp" target="_blank">
+      <span>📲</span> Order on WhatsApp Now
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FINAL / AUTHOR SECTION
+     IMG-W08: Author portrait of Damaris Ngina Wainaina
+     Use actual author photo — PHOTO20260520112120.jpg
+     480×600px inside rose-gold border frame
+════════════════════════════════════════════════ -->
+<section id="final">
+  <div class="final-inner">
+    <div class="author-visual reveal">
+      <div class="author-photo-frame">
+        <div class="img-slot" style="width:100%;height:100%;border:none;">
+          <img src="IMG-W08.png" alt="Damaris Ngina Wainaina — Entrepreneur, Kingdom Builder, Legacy Leader">
+        </div>
+      </div>
+      <div class="author-name">Damaris Ngina Wainaina</div>
+      <div class="author-role">Entrepreneur · Kingdom Builder · Legacy Leader</div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">The Woman Behind The Book</div>
+      <h2 class="final-title">She Built This For Every Woman Who Was Told to Wait</h2>
+      <div class="divider" style="margin:1.5rem 0;"></div>
+      <p class="final-body">Damaris Ngina Wainaina is passionate about helping business people thrive in their purpose, build impactful enterprises, and advance God's Kingdom through the marketplace. She is the founder of The Legacy Movement.</p>
+      <blockquote class="final-mission">"Building Businesses. Impacting Generations. Leaving a Legacy."</blockquote>
+      <p class="final-body">This book was written to gather builders, leaders, survivors, entrepreneurs, and visionaries — and call them into the fullness of the identity and purpose God placed in them before they were born.</p>
+      <div class="tag-row">
+        <span class="tag">Builders</span>
+        <span class="tag">Leaders</span>
+        <span class="tag">Survivors</span>
+        <span class="tag">Entrepreneurs</span>
+        <span class="tag">Visionaries</span>
+      </div>
+      <a href="#offer" class="btn-primary">It's Your Time. Pick Up Your Sword.</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Legacy Movement</div>
+  <p class="footer-text">© 2026 Damaris Ngina Wainaina · The Legacy Movement · ISBN 978-9914-40001-0<br>Building Businesses. Impacting Generations. Leaving a Legacy.</p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-text"><span>The Sword of Entrepreneurship</span> — KSh 2,500</div>
+  <a href="#whatsapp" class="btn-primary" style="font-size:0.72rem; padding:0.7rem 1.5rem;">Order Now</a>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  const sticky = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    sticky.classList.toggle('visible', window.scrollY > 600);
+  });
+</script>
+</body>
+</html>
